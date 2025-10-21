@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street Foods ni Marites</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="icon .jpg" type="image/x-icon">
+</head>
+<body>
+
+  <header>
+    <h1>Street Foods ni Marites</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Street Foods ni Marites!</h2>
+      <p>Masarap, mura, at swak sa panlasa! 🍢🍔</p>
+    </div>
+
+    <div class="slideshow">
+      <button class="prev">&#10094;</button>
+      <img id="heroImage" src="siomai.jpg" alt="Street Food ni Marites" class="hero-img">
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+  
+  <section class="food-gallery">
+    <h2>Our Best Street Foods!</h2>
+    <div class="gallery">
+      <img src="hotsilog.jpg" alt="Silog ni Marites">
+      <img src="hotdog sandwich.jpg" alt="hotdogsandwich ni Marites">
+      <img src="fruitsoda.jpg" alt="Fruit Soda">
+      <img src="ewan e.jpg" alt="Tusok tusok">
+      <img src="fries.jpg" alt="Cheesy Fries">
+      <img src="pastilog.jpg" alt="Chicken Pastil">
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Street Foods ni Marites. All rights reserved.</p>
+  </footer>
+
+  
+  <script>
+    const images = [
+      "cuefoods.jpg",
+      "friednoodles.jpg",
+      "hangsilog.jpg",
+      "hotpastil.jpg",
+      "tosilog.jpg",
+      "shanghai.jpg",
+      "siomai.jpg"
+    ];
+
+    let current = 0;
+    const heroImage = document.getElementById("heroImage");
+    const prevBtn = document.querySelector(".prev");
+    const nextBtn = document.querySelector(".next");
+
+    function showImage(index) {
+      heroImage.style.opacity = 0;
+      setTimeout(() => {
+        heroImage.src = images[index];
+        heroImage.style.opacity = 1;
+      }, 300);
+    }
+
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+
+    nextBtn.addEventListener("click", nextImage);
+    prevBtn.addEventListener("click", prevImage);
+
+    
+    setInterval(nextImage, 4000);
+  </script>
+
+</body>
+</html>
